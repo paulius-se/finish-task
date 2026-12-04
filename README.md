@@ -1,5 +1,7 @@
 # /finish-task
 
+[![Release](https://img.shields.io/github/v/release/paulius-se/finish-task)](https://github.com/paulius-se/finish-task/releases/latest)
+
 **An evidence-driven quality gate for Claude Code.**
 
 AI coding agents are good at implementing changes, but reviewing their own work, distinguishing real defects from speculative findings, and knowing when to stop can be much harder.
