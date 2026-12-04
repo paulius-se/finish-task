@@ -15,8 +15,7 @@ import unittest
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUARD = os.path.join(SKILL_DIR, "scripts", "reviewer_bash_guard.py")
-AGENT = os.path.join(os.path.dirname(os.path.dirname(SKILL_DIR)), "agents",
-                     "finish-task-reviewer.md")
+AGENT = os.path.join(SKILL_DIR, "agents", "finish-task-reviewer.md")
 
 spec = importlib.util.spec_from_file_location("reviewer_bash_guard", GUARD)
 guard = importlib.util.module_from_spec(spec)
@@ -286,7 +285,7 @@ def agent_frontmatter():
     return text.split("---", 2)[1]
 
 
-@unittest.skipUnless(os.path.exists(AGENT), "reviewer agent not installed next to the skill")
+@unittest.skipUnless(os.path.exists(AGENT), "agents/finish-task-reviewer.md missing")
 class AgentWiring(unittest.TestCase):
     """The reviewer's real tool list and hook command, read from the agent file."""
 

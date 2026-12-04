@@ -10,12 +10,30 @@ This README is for humans. Claude does not load it.
   (JSON output). The orchestrator runs it once per repo.
 - `scripts/reviewer_bash_guard.py`: a PreToolUse guard for the reviewer. It allows only an
   allowlist of read-only Bash commands and blocks everything else (fail-closed, exit 2).
-- `~/.claude/agents/finish-task-reviewer.md`: a fresh, read-only reviewer
+- `agents/finish-task-reviewer.md`: a fresh, read-only reviewer
   (tools: Read/Grep/Glob/Bash, with the Bash guard hook). The orchestrator uses it in two
   modes: REVIEW once per round, and VERIFY for an optional second opinion. Claude Code 2.1.323
   gives it only Read and Bash: it has no Grep or Glob tool, and searches through Bash, where
   `grep`, `find` and `rg` are shell functions for the embedded ugrep, bfs and ripgrep.
 - `tests/`: unit tests for both scripts and the agent wiring, plus the regression fixtures.
+
+## Install
+
+Clone the repo, then link the skill and the reviewer agent into your Claude Code config folder
+(`~/.claude`, or `$CLAUDE_CONFIG_DIR` if you set it). Use symlinks: Claude Code does not follow
+macOS Finder aliases.
+
+```
+git clone git@github.com:paulius-se/finish-task.git
+cd finish-task
+CFG="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+mkdir -p "$CFG/skills" "$CFG/agents"
+ln -s "$PWD" "$CFG/skills/finish-task"
+ln -s "$PWD/agents/finish-task-reviewer.md" "$CFG/agents/finish-task-reviewer.md"
+```
+
+The reviewer's guard hook expects the skill at `$CFG/skills/finish-task`. Restart Claude Code
+after installing.
 
 ## Usage
 
@@ -35,7 +53,7 @@ This README is for humans. Claude does not load it.
 
 - To change the default or the cap on rounds, edit the "Configuration" section of `SKILL.md`.
 - To change the reviewer's model or effort (default: `model: inherit`, `effort: high`), edit
-  the frontmatter of `~/.claude/agents/finish-task-reviewer.md`.
+  the frontmatter of `agents/finish-task-reviewer.md`.
 - To widen or narrow the reviewer's allowed commands, edit the sets at the top of
   `scripts/reviewer_bash_guard.py`, and add a test case for each change.
 
