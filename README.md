@@ -1,6 +1,7 @@
 # /finish-task
 
 [![Release](https://img.shields.io/github/v/release/paulius-se/finish-task)](https://github.com/paulius-se/finish-task/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/paulius-se/finish-task)](LICENSE)
 
 **An evidence-driven quality gate for Claude Code.**
 
