@@ -17,21 +17,6 @@ Run `/finish-task` after Claude finishes implementing a change; it only runs whe
 
 Finish the task, not just the implementation.
 
-## Files
-
-- `SKILL.md`: the orchestrator. It runs inline in your current conversation, so it keeps the
-  implementation context. It is the only agent that edits files.
-- `scripts/change_scope.py`: resolves the comparison base and lists the commits in scope
-  (JSON output). The orchestrator runs it once per repo.
-- `scripts/reviewer_bash_guard.py`: a PreToolUse guard for the reviewer. It allows only an
-  allowlist of read-only Bash commands and blocks everything else (fail-closed, exit 2).
-- `agents/finish-task-reviewer.md`: a fresh, read-only reviewer
-  (tools: Read/Grep/Glob/Bash, with the Bash guard hook). The orchestrator uses it in two
-  modes: REVIEW once per round, and VERIFY for an optional second opinion. Claude Code 2.1.323
-  gives it only Read and Bash: it has no Grep or Glob tool, and searches through Bash, where
-  `grep`, `find` and `rg` are shell functions for the embedded ugrep, bfs and ripgrep.
-- `tests/`: unit tests for both scripts and the agent wiring, plus the regression fixtures.
-
 ## Install
 
 Clone the repo, then link the skill and the reviewer agent into your Claude Code config folder
@@ -39,7 +24,7 @@ Clone the repo, then link the skill and the reviewer agent into your Claude Code
 macOS Finder aliases.
 
 ```
-git clone git@github.com:paulius-se/finish-task.git
+git clone https://github.com/paulius-se/finish-task.git
 cd finish-task
 CFG="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 mkdir -p "$CFG/skills" "$CFG/agents"
@@ -63,6 +48,21 @@ after installing.
   `master`, `develop`). It never uses the branch's own remote copy, so a pushed feature branch
   keeps its commits in scope.
 - `--review-only`: review and verify, then report, without applying fixes.
+
+## Files
+
+- `SKILL.md`: the orchestrator. It runs inline in your current conversation, so it keeps the
+  implementation context. It is the only agent that edits files.
+- `scripts/change_scope.py`: resolves the comparison base and lists the commits in scope
+  (JSON output). The orchestrator runs it once per repo.
+- `scripts/reviewer_bash_guard.py`: a PreToolUse guard for the reviewer. It allows only an
+  allowlist of read-only Bash commands and blocks everything else (fail-closed, exit 2).
+- `agents/finish-task-reviewer.md`: a fresh, read-only reviewer
+  (tools: Read/Grep/Glob/Bash, with the Bash guard hook). The orchestrator uses it in two
+  modes: REVIEW once per round, and VERIFY for an optional second opinion. Claude Code 2.1.323
+  gives it only Read and Bash: it has no Grep or Glob tool, and searches through Bash, where
+  `grep`, `find` and `rg` are shell functions for the embedded ugrep, bfs and ripgrep.
+- `tests/`: unit tests for both scripts and the agent wiring, plus the regression fixtures.
 
 ## Configuration
 
