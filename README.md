@@ -1,6 +1,21 @@
-# /finish-task (user-level skill)
+# /finish-task
 
-This README is for humans. Claude does not load it.
+**An evidence-driven quality gate for Claude Code.**
+
+AI coding agents are good at implementing changes, but reviewing their own work, distinguishing real defects from speculative findings, and knowing when to stop can be much harder.
+
+`/finish-task` adds an independent review, verification, targeted fix, and validation loop to your existing coding workflow.
+
+Run `/finish-task` after Claude finishes implementing a change; it only runs when you invoke it.
+
+- Fresh, read-only reviewer agents
+- Evidence-based finding verification
+- Scope-aware, minimal fixes
+- Regression testing and baseline comparison
+- Explicit convergence and stopping criteria
+- Transparent reporting of what was actually verified
+
+Finish the task, not just the implementation.
 
 ## Files
 
